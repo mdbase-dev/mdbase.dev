@@ -25,8 +25,10 @@ const { Client } = await import(pathToFileURL(join(sdk, "client", "index.js")).h
 const { InMemoryTransport } = await import(pathToFileURL(join(sdk, "inMemory.js")).href);
 
 async function listTools(scopes) {
-  // Listing tools never calls the gateway or OAuth service.
-  const server = createMcpServer({ connectionSetId: "reference", scopes }, {}, {});
+  // Listing tools never calls the gateway or OAuth service, and never loads the
+  // result view; the server only puts the view's origin in that resource's CSP.
+  const view = { html: "", origin: "https://view.invalid" };
+  const server = createMcpServer({ connectionSetId: "reference", scopes }, {}, {}, view);
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   const client = new Client({ name: "mdbase.dev-reference", version: "0" });
   await server.connect(serverTransport);
