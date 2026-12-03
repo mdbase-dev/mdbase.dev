@@ -92,6 +92,18 @@ const releaseSize = (bytes: number) => `${Math.round(bytes / 1_000_000)} MB`;
       </p>
     </div>
 
+    <div class="callout" id="early-beta">
+      <strong>Updating from an early beta (version 0.1.0)</strong>
+      <p>
+        Desktop app versions 0.1.0-beta.126 and other 0.1.0 betas can’t find
+        or install updates themselves, and they no longer get a prompt to
+        update. Download the package for your computer above and install it
+        over the old app. Your files stay where they are. After the update, sign in
+        to your Connect account again and choose your collection folder again
+        if the app doesn’t list it.
+      </p>
+    </div>
+
     <div class="download-list">
       {
         desktopDownloads.map((download) => (
