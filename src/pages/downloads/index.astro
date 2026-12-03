@@ -92,6 +92,26 @@ const releaseSize = (bytes: number) => `${Math.round(bytes / 1_000_000)} MB`;
       </p>
     </div>
 
+    <div class="callout" id="early-beta">
+      <strong>Updating from an early beta (version 0.1.0)</strong>
+      <p>
+        Desktop app versions 0.1.0-beta.126 and other 0.1.0 betas can’t find
+        or install updates themselves, and they no longer get a prompt to
+        update. To move to the current version:
+      </p>
+      <ol>
+        <li>Download the package for your computer above and install it over the old app. Your files stay where they are.</li>
+        <li>Open the desktop app, sign in to your Connect account, and approve this computer.</li>
+        <li>Go to Collections, choose Add existing, pick your old collection folder, and choose Remove and add.</li>
+        <li>To use the collection in web apps, open its menu, choose Turn on sync, and wait until it says Up to date. End-to-end encrypted sync is under Advanced.</li>
+        <li>In Connect, under Computers, remove the old computer, which now shows as offline.</li>
+      </ol>
+      <p>
+        The folder comes back as a new collection with the folder’s name, so
+        approve each app’s access to it again.
+      </p>
+    </div>
+
     <div class="download-list">
       {
         desktopDownloads.map((download) => (
