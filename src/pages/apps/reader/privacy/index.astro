@@ -1,0 +1,155 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="mdbase Reader app privacy"
+  description="How the mdbase Reader web, Android and iOS apps handle your library, the sources you add, citation lookups and mdbase sign-in."
+>
+  <article class="legal">
+    <header>
+      <h1>mdbase Reader app privacy</h1>
+      <p>
+        This page covers the mdbase Reader app: the web app at
+        <code>reader.mdbase.dev</code> and the Android and iOS apps, operated
+        by Callum Alpass. The <a href="/apps/reader/extension/privacy/">Reader browser extension</a>
+        has its own page, and the <a href="/privacy/">mdbase website and Connect privacy page</a>
+        covers your mdbase account and the Connect service.
+      </p>
+    </header>
+
+    <h2>What the app does</h2>
+    <p>
+      Reader opens a collection you authorize through mdbase Connect and shows
+      its PDFs, EPUB books and saved web pages as a library you can read,
+      highlight and annotate. Sources, highlights, comments and notes are
+      saved as records and files in that collection. Reader is not a separate
+      storage service, and it has no account of its own: you sign in with your
+      mdbase account.
+    </p>
+
+    <h2>Signing in</h2>
+    <p>
+      Sign-in and collection approval happen on <code>connect.mdbase.dev</code>.
+      The Android and iOS apps open that page in the system browser (a Custom
+      Tab on Android, a Safari view on iOS) and receive the result through the
+      app's own return address. Reader never sees your mdbase password. After
+      you approve it, Reader holds an authorization for the collections you
+      chose, which you can revoke in Connect at any time.
+    </p>
+
+    <h2>Sources you add</h2>
+    <p>
+      <strong>Files.</strong> A PDF, EPUB or saved web page you choose is read
+      on your device and saved to your collection. Reader does not send it
+      anywhere else.
+    </p>
+    <p>
+      <strong>Links.</strong> When you add a web address, Reader sends it to
+      its capture service at <code>reader.mdbase.dev/api/capture</code>. The
+      service fetches that address from the public web, refusing private and
+      local network addresses, and returns the page or PDF to the app, which
+      prepares it and saves it to your collection. The service does not store
+      the page or the address. It does not send your cookies or sign-in
+      details to the website, so pages that require you to be signed in can't
+      be captured this way. For posts on Bluesky and Mastodon, the app
+      requests the public post from that service's public API instead.
+    </p>
+    <p>
+      <strong>Citation lookups.</strong> To fill in citation details, Reader
+      sends a DOI (including DOIs and arXiv identifiers found in a link or
+      PDF) to <code>doi.org</code> and the registry it redirects to, such as
+      Crossref or DataCite. ISBNs, PubMed identifiers, titles and web
+      addresses that a page's own data can't identify are sent to Wikimedia's
+      Citoid service. Only the identifier, title or address is sent, never
+      your notes, highlights or files.
+    </p>
+    <p>
+      <strong>Open-access copies.</strong> When you add a work by DOI or arXiv
+      identifier, Reader looks for a free copy. It asks OpenAlex where a DOI
+      is openly available, or requests the arXiv PDF, then fetches up to a few
+      of the resulting pages through its capture service.
+    </p>
+    <p>
+      These lookups happen when you add or refresh a source. The services
+      involved receive ordinary network information such as your IP address,
+      and have their own privacy practices.
+    </p>
+
+    <h2>Importing from Readwise</h2>
+    <p>
+      If you import from Readwise, you paste a Readwise access token. Reader
+      keeps the token in memory in that window, does not save it, and sends it
+      only to Readwise. The imported documents and highlights are saved to
+      your collection.
+    </p>
+
+    <h2>Feedback</h2>
+    <p>
+      The Send feedback form sends only what you submit: your message, its
+      topic, and the app name, version and the screen you were on. You can
+      choose to include a reply email address, the collection's name, a
+      screenshot, and diagnostics (browser, operating system, window size and
+      recent error codes). Feedback goes to mdbase's feedback service and is
+      delivered to us by email.
+    </p>
+
+    <h2>Data on your device</h2>
+    <p>
+      Reader keeps its Connect authorization, your settings and working copies
+      of collection data on your device: in browser storage for the web app,
+      and in the app's private storage on Android and iOS. If you allowed
+      offline access when approving Reader, it can keep more of the collection
+      on the device. Exports in the Android and iOS apps are written to the
+      app's temporary storage and handed to the system share sheet, which
+      sends them only where you choose. Links to other websites open in your
+      browser.
+    </p>
+
+    <h2>No advertising or tracking</h2>
+    <p>
+      Reader contains no advertising, analytics or tracking SDK and does not
+      use advertising identifiers. We do not sell user data or use it for
+      purposes unrelated to Reader's function. Apart from the services named
+      on this page, the app contacts only mdbase:
+      <code>connect.mdbase.dev</code> for sign-in and collection access, and
+      <code>log.mdbase.dev</code>, mdbase's collection log and file
+      transport, which carries the operations on collections you have
+      authorized. How Connect stores and protects collection data, and who
+      provides that infrastructure, is described on the
+      <a href="/privacy/">Connect privacy page</a>.
+    </p>
+
+    <h2>Retention and controls</h2>
+    <ul>
+      <li>
+        Sources, files and annotations stay in your collection until you
+        remove them. Uninstalling the app or signing out does not delete them.
+      </li>
+      <li>
+        Signing out, or uninstalling the Android or iOS app, removes Reader's
+        authorization and local data from that device. Clearing site data for
+        <code>reader.mdbase.dev</code> does the same for the web app.
+      </li>
+      <li>
+        To stop Reader's access everywhere, revoke it in Connect. Revocation
+        for a collection served by one of your own devices can stay pending
+        until that device confirms it.
+      </li>
+      <li>
+        The <a href="/account-deletion/">account-deletion page</a> explains
+        how to delete your mdbase account and what it does and doesn't
+        remove.
+      </li>
+    </ul>
+
+    <h2>Contact and changes</h2>
+    <p>
+      For privacy questions or requests, contact
+      <a href="mailto:callum@mdbase.dev">Callum Alpass at callum@mdbase.dev</a>.
+      Changes to this policy will be posted at this address with an updated
+      effective date.
+    </p>
+    <p>Effective date: 6 December 2026.</p>
+  </article>
+</BaseLayout>
