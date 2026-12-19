@@ -5,7 +5,7 @@
   },
   "connect": {
     "repository": "mdbase-dev/mdbase-connect",
-    "ref": "9d843ecf4562569be70261e959b88b4206bb5d49"
+    "ref": "d0b3393546cf0d25dcf6aa58821c07d852eb28f3"
   },
   "contracts": {
     "repository": "mdbase-dev/mdbase-contracts",
